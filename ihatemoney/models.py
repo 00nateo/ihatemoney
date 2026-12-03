@@ -199,7 +199,7 @@ class Project(db.Model):
         monthly = defaultdict(lambda: defaultdict(float))
         for bill in self.get_bills_unordered().all():
             if bill.bill_type == BillType.EXPENSE:
-                monthly[bill.date.year][bill.date.month] += bill.converted_amount
+                monthly[bill.creation_date.year][bill.creation_date.month] += bill.converted_amount
         return monthly
 
     @property
